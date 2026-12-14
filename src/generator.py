@@ -63,7 +63,18 @@ def translate_query(question: str, model: str = TRANSLATION_MODEL) -> str:
         max_tokens=400,
         reasoning_effort="low",
     )
-    return (completion.choices[0].message.content or "").strip().strip('"')
+    translated = (completion.choices[0].message.content or "").strip().strip('"')
+    # Le petit modèle refuse parfois de traduire (« I'm sorry, but I can't help… ») :
+    # on ignore alors la traduction pour ne pas chercher avec un message de refus.
+    if _REFUSAL_RE.search(translated):
+        return ""
+    return translated
+
+
+_REFUSAL_RE = re.compile(
+    r"\b(I'?m sorry|I am sorry|I can(?:'|no)t help|I cannot|I can't|unable to (?:help|assist|comply))\b",
+    re.IGNORECASE,
+)
 
 
 def extract_cited_sources(answer: str) -> list[int]:

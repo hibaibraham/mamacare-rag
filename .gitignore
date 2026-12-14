@@ -8,3 +8,5 @@ __pycache__/
 .streamlit/secrets.toml
 # Index vectoriel (regénéré par ingest.py)
 chroma_db/
+# Brouillon de fiche-réponse (non versionné)
+docs/fiche_reponse_brouillon.md
