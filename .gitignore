@@ -1,0 +1,10 @@
+# Secrets
+.env
+# Environnement / caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+# Index vectoriel (regénéré par ingest.py)
+chroma_db/
